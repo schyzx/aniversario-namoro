@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>para o meu amor</title>
+    <style>
+        body {
+            background-color: #000000;
+            color: #ffb6c1; /* Texto em rosa claro */
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+            text-align: center;
+        }
+        
+        h1 {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            text-shadow: 0 0 15px #ff69b4; /* Brilho rosa no texto */
+            z-index: 10;
+            padding: 0 20px;
+        }
+        
+        p {
+            font-size: 1.5rem;
+            max-width: 80%;
+            z-index: 10;
+            line-height: 1.6;
+        }
+
+        .assinatura {
+            margin-top: 30px;
+            font-style: italic;
+            font-size: 1.2rem;
+            color: #ff69b4;
+        }
+
+        .tulipa {
+            position: absolute;
+            font-size: 2rem;
+            animation: flutuar linear infinite;
+            opacity: 0.8;
+            filter: hue-rotate(320deg) saturate(150%);
+            z-index: 1;
+        }
+
+        @keyframes flutuar {
+            0% {
+                transform: translateY(100vh) scale(0.5) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 0.8;
+            }
+            100% {
+                transform: translateY(-10vh) scale(1.5) rotate(20deg);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Feliz dia 23, meu amor!❤️</h1>
+    <p>Murilo, todos os dias ao seu lado são incrivelmente especiais e felizes. Eu te amo muito e sou a pessoa mais feliz do mundo por ser amada por ti!</p>
+    <p class="assinatura">- com todo o meu amor, nana</p>
+
+    <script>
+    function criarElementoFlutuante() {
+        
+        const elemento = document.createElement('div');
+       
+        elemento.classList.add('tulipa'); 
+
+        const opções = ['🌷', '❤️', '💖', '💗', '💕'];
+        
+        const indiceSorteado = Math.floor(Math.random() * opções.length);
+        
+        elemento.innerText = opções[indiceSorteado];
+
+        elemento.style.left = Math.random() * 100 + 'vw';
+
+        elemento.style.animationDuration = Math.random() * 4 + 4 + 's';
+
+        elemento.style.fontSize = Math.random() * 2 + 1 + 'rem';
+
+        document.body.appendChild(elemento);
+
+        setTimeout(() => {
+            elemento.remove();
+        }, 8000);
+    }
+
+    setInterval(criarElementoFlutuante, 500); 
+</script>
+</body>
+</html>
